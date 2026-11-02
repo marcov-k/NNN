@@ -247,6 +247,7 @@ namespace NNNCSharp.Components.Trainers
             {
                 if (!Training)
                 {
+                    state.Dispose();
                     FinalizeTraining(bestAgent);
                     return;
                 }
@@ -275,6 +276,7 @@ namespace NNNCSharp.Components.Trainers
                 {
                     if (!Training)
                     {
+                        state.Dispose();
                         FinalizeTraining(bestAgent);
                         return;
                     }
