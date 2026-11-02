@@ -62,6 +62,18 @@ namespace NNNCSharp.Components.Interop
         internal static extern IntPtr tensor_create_scalar(float value, int[] dims, int rank, [MarshalAs(UnmanagedType.I1)] bool requires_grad);
 
         /// <summary>
+        /// Creates a new C++ tensor instance containing the given values with the given dimensions and requires_grad flag.
+        /// </summary>
+        /// <param name="data">Values to fill the vector with.</param>
+        /// <param name="data_count">Count of values being passed.</param>
+        /// <param name="dims">Dimensions of the new C++ tensor.</param>
+        /// <param name="rank">Rank of the new C++ tensor.</param>
+        /// <param name="requires_grad">requires_grad flag of the new C++ tensor.</param>
+        /// <returns>void* handle of the new C++ tensor instance.</returns>
+        [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+        internal static extern IntPtr tensor_create_data(float[] data, int data_count, int[] dims, int rank, [MarshalAs(UnmanagedType.I1)] bool requires_grad);
+
+        /// <summary>
         /// Initializes a new C++ weights tensor instance for a layer with the given input and neuron counts.
         /// </summary>
         /// <param name="input_count">Input count of the layer.</param>

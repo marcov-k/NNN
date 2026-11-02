@@ -14,7 +14,7 @@ std::shared_ptr<Tensor> Tensor::mse(const std::shared_ptr<Tensor>& t, const std:
 	MathUtils::vector_sq(result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -50,7 +50,7 @@ std::shared_ptr<Tensor> Tensor::huber(const std::shared_ptr<Tensor>& t, const st
 	MathUtils::vector_mul(result->_data, delta * delta);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -114,15 +114,15 @@ std::shared_ptr<Tensor> Tensor::softmax_cross_entropy(const std::shared_ptr<Tens
 		size_t i = 0;
 		for (; i + 32 <= classes; i += 32)
 		{
-			const __m256 exp0 = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&logits[i]), reg_max_logit));
-			const __m256 exp1 = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&logits[i + 8]), reg_max_logit));
-			const __m256 exp2 = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&logits[i + 16]), reg_max_logit));
-			const __m256 exp3 = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&logits[i + 24]), reg_max_logit));
+			const __m256 exp0 = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&logits[i]), reg_max_logit));
+			const __m256 exp1 = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&logits[i + 8]), reg_max_logit));
+			const __m256 exp2 = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&logits[i + 16]), reg_max_logit));
+			const __m256 exp3 = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&logits[i + 24]), reg_max_logit));
 
-			_mm256_store_ps(&p[i], exp0);
-			_mm256_store_ps(&p[i + 8], exp1);
-			_mm256_store_ps(&p[i + 16], exp2);
-			_mm256_store_ps(&p[i + 24], exp3);
+			_mm256_storeu_ps(&p[i], exp0);
+			_mm256_storeu_ps(&p[i + 8], exp1);
+			_mm256_storeu_ps(&p[i + 16], exp2);
+			_mm256_storeu_ps(&p[i + 24], exp3);
 
 			acc0 = _mm256_add_ps(acc0, exp0);
 			acc1 = _mm256_add_ps(acc1, exp1);
@@ -136,8 +136,8 @@ std::shared_ptr<Tensor> Tensor::softmax_cross_entropy(const std::shared_ptr<Tens
 
 		for (; i + 8 <= classes; i += 8)
 		{
-			const __m256 exp = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&logits[i]), reg_max_logit));
-			_mm256_store_ps(&p[i], exp);
+			const __m256 exp = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&logits[i]), reg_max_logit));
+			_mm256_storeu_ps(&p[i], exp);
 			acc0 = _mm256_add_ps(acc0, exp);
 		}
 
@@ -170,7 +170,7 @@ std::shared_ptr<Tensor> Tensor::softmax_cross_entropy(const std::shared_ptr<Tens
 	}
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 

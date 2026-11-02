@@ -1,5 +1,6 @@
 ﻿using NNNCSharp.Components.Autodiff;
 using System;
+using System.Linq;
 
 namespace NNNCSharp.Components.Costs
 {
@@ -40,8 +41,13 @@ namespace NNNCSharp.Components.Costs
             for (int i = 0; i < losses.ElementCount; i++)
             {
                 priorities[i] = Math.Abs(losses[i]) + 1e-8;
-
-                if (weights != null) losses[i] *= (float)weights[i];
+            }
+            if (weights != null)
+            {
+                using Tensor weightsTensor = new(Array.ConvertAll(weights, w => (float)w), losses.Dimensions.ToArray(), false);
+                var lossWeights = losses * weightsTensor;
+                losses.Dispose();
+                losses = lossWeights;
             }
 
             return new CostResult(losses, priorities);

@@ -26,6 +26,9 @@ extern "C"
 	// Creates a new tensor instance with the given dimensions and requires_grad flag and fills it with a single scalar value.
 	__declspec(dllexport) void* tensor_create_scalar(float value, const int* dims, int rank, bool requires_grad);
 
+	// Creates a new tensor instance containing the given values with the given dimensions and requires_grad flag
+	__declspec(dllexport) void* tensor_create_data(const float* data, int data_count, const int* dims, int rank, bool requires_grad);
+
 	// Initializes a new weights tensor instance for a layer with the given input and neuron counts.
 	__declspec(dllexport) void* tensor_init_weights(int input_count, int neuron_count);
 

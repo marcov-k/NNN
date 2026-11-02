@@ -18,7 +18,8 @@ namespace NNNCSharp.Components.DQNEnvironments
     public class MovementGrid2D : DQNEnvironment
     {
         // Base Environment API overrides
-        public override Tensor StateFormat => new(new int[] { 1, 4 }); // encodes agent's and target's grid positions
+        public override Tensor StateFormat => _stateFormat;
+        readonly Tensor _stateFormat = new(new int[] { 1, 4 }); // encodes agent's and target's grid positions
         public override int ActionCount => 4; // agent can move in one of the 4 cardinal directions
         public override string EnvironmentName => "2D Movement Grid";
 
@@ -90,6 +91,7 @@ namespace NNNCSharp.Components.DQNEnvironments
         ~MovementGrid2D() // release native C++ memory used by the environment's state
         {
             State.Dispose();
+            _stateFormat.Dispose();
         }
 
         // Base Environment API overrides

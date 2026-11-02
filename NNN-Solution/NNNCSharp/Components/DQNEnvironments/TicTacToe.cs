@@ -18,7 +18,8 @@ namespace NNNCSharp.Components.DQNEnvironments
     public class TicTacToe : DQNEnvironment, ISelfPlay
     {
         // Base Environment API overrides
-        public override Tensor StateFormat => new(new int[] { 1, 10 }); // encodes state of all 9 board positions + current player to move
+        public override Tensor StateFormat => _stateFormat;
+        readonly Tensor _stateFormat = new(new int[] { 1, 10 }); // encodes state of all 9 board positions + current player to move
         public override int ActionCount => 9; // agent can select one of the 9 board positions
         public override string EnvironmentName => "Tic-Tac-Toe";
 
@@ -81,6 +82,7 @@ namespace NNNCSharp.Components.DQNEnvironments
         ~TicTacToe() // release native C++ memory used by the environment's state
         {
             State.Dispose();
+            _stateFormat.Dispose();
         }
 
         // Base Environment API overrides

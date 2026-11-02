@@ -13,7 +13,7 @@ std::shared_ptr<Tensor> Tensor::relu(const std::shared_ptr<Tensor>& t)
 	MathUtils::vector_max(t->_data, 0.0f, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -33,15 +33,15 @@ std::shared_ptr<Tensor> Tensor::relu(const std::shared_ptr<Tensor>& t)
 				size_t i = 0;
 				for (; i + 32 <= n; i += 32)
 				{
-					_mm256_store_ps(&p_tg[i], _mm256_add_ps(_mm256_load_ps(&p_tg[i]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i]), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i]), reg_0, _CMP_GT_OS))));
-					_mm256_store_ps(&p_tg[i + 8], _mm256_add_ps(_mm256_load_ps(&p_tg[i + 8]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i + 8]), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 8]), reg_0, _CMP_GT_OS))));
-					_mm256_store_ps(&p_tg[i + 16], _mm256_add_ps(_mm256_load_ps(&p_tg[i + 16]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i + 16]), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 16]), reg_0, _CMP_GT_OS))));
-					_mm256_store_ps(&p_tg[i + 24], _mm256_add_ps(_mm256_load_ps(&p_tg[i + 24]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i + 24]), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 24]), reg_0, _CMP_GT_OS))));
+					_mm256_storeu_ps(&p_tg[i], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i]), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i]), reg_0, _CMP_GT_OS))));
+					_mm256_storeu_ps(&p_tg[i + 8], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i + 8]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i + 8]), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 8]), reg_0, _CMP_GT_OS))));
+					_mm256_storeu_ps(&p_tg[i + 16], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i + 16]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i + 16]), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 16]), reg_0, _CMP_GT_OS))));
+					_mm256_storeu_ps(&p_tg[i + 24], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i + 24]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i + 24]), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 24]), reg_0, _CMP_GT_OS))));
 				}
 
 				for (; i + 8 <= n; i += 8)
 				{
-					_mm256_store_ps(&p_tg[i], _mm256_add_ps(_mm256_load_ps(&p_tg[i]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i]), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i]), reg_0, _CMP_GT_OS))));
+					_mm256_storeu_ps(&p_tg[i], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i]), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i]), reg_0, _CMP_GT_OS))));
 				}
 
 				for (; i < n; ++i)
@@ -75,15 +75,15 @@ std::shared_ptr<Tensor> Tensor::leaky_relu(const std::shared_ptr<Tensor>& t, flo
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&p_r[i], _mm256_blendv_ps(_mm256_load_ps(&p_r[i]), _mm256_mul_ps(_mm256_load_ps(&p_r[i]), reg_tau), _mm256_cmp_ps(_mm256_load_ps(&p_r[i]), reg_0, _CMP_LE_OS)));
-		_mm256_store_ps(&p_r[i + 8], _mm256_blendv_ps(_mm256_load_ps(&p_r[i + 8]), _mm256_mul_ps(_mm256_load_ps(&p_r[i + 8]), reg_tau), _mm256_cmp_ps(_mm256_load_ps(&p_r[i + 8]), reg_0, _CMP_LE_OS)));
-		_mm256_store_ps(&p_r[i + 16], _mm256_blendv_ps(_mm256_load_ps(&p_r[i + 16]), _mm256_mul_ps(_mm256_load_ps(&p_r[i + 16]), reg_tau), _mm256_cmp_ps(_mm256_load_ps(&p_r[i + 16]), reg_0, _CMP_LE_OS)));
-		_mm256_store_ps(&p_r[i + 24], _mm256_blendv_ps(_mm256_load_ps(&p_r[i + 24]), _mm256_mul_ps(_mm256_load_ps(&p_r[i + 24]), reg_tau), _mm256_cmp_ps(_mm256_load_ps(&p_r[i + 24]), reg_0, _CMP_LE_OS)));
+		_mm256_storeu_ps(&p_r[i], _mm256_blendv_ps(_mm256_loadu_ps(&p_r[i]), _mm256_mul_ps(_mm256_loadu_ps(&p_r[i]), reg_tau), _mm256_cmp_ps(_mm256_loadu_ps(&p_r[i]), reg_0, _CMP_LE_OS)));
+		_mm256_storeu_ps(&p_r[i + 8], _mm256_blendv_ps(_mm256_loadu_ps(&p_r[i + 8]), _mm256_mul_ps(_mm256_loadu_ps(&p_r[i + 8]), reg_tau), _mm256_cmp_ps(_mm256_loadu_ps(&p_r[i + 8]), reg_0, _CMP_LE_OS)));
+		_mm256_storeu_ps(&p_r[i + 16], _mm256_blendv_ps(_mm256_loadu_ps(&p_r[i + 16]), _mm256_mul_ps(_mm256_loadu_ps(&p_r[i + 16]), reg_tau), _mm256_cmp_ps(_mm256_loadu_ps(&p_r[i + 16]), reg_0, _CMP_LE_OS)));
+		_mm256_storeu_ps(&p_r[i + 24], _mm256_blendv_ps(_mm256_loadu_ps(&p_r[i + 24]), _mm256_mul_ps(_mm256_loadu_ps(&p_r[i + 24]), reg_tau), _mm256_cmp_ps(_mm256_loadu_ps(&p_r[i + 24]), reg_0, _CMP_LE_OS)));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&p_r[i], _mm256_blendv_ps(_mm256_load_ps(&p_r[i]), _mm256_mul_ps(_mm256_load_ps(&p_r[i]), reg_tau), _mm256_cmp_ps(_mm256_load_ps(&p_r[i]), reg_0, _CMP_LE_OS)));
+		_mm256_storeu_ps(&p_r[i], _mm256_blendv_ps(_mm256_loadu_ps(&p_r[i]), _mm256_mul_ps(_mm256_loadu_ps(&p_r[i]), reg_tau), _mm256_cmp_ps(_mm256_loadu_ps(&p_r[i]), reg_0, _CMP_LE_OS)));
 	}
 	
 	for (; i < n; ++i)
@@ -95,7 +95,7 @@ std::shared_ptr<Tensor> Tensor::leaky_relu(const std::shared_ptr<Tensor>& t, flo
 	}
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -113,15 +113,15 @@ std::shared_ptr<Tensor> Tensor::leaky_relu(const std::shared_ptr<Tensor>& t, flo
 				size_t i = 0;
 				for (; i + 32 <= n; i += 32)
 				{
-					_mm256_store_ps(&p_tg[i], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_load_ps(&p_tv[i]), reg_0, _CMP_GT_OS)), _mm256_load_ps(&p_rg[i]), _mm256_load_ps(&p_tg[i])));
-					_mm256_store_ps(&p_tg[i + 8], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 8]), reg_0, _CMP_GT_OS)), _mm256_load_ps(&p_rg[i + 8]), _mm256_load_ps(&p_tg[i + 8])));
-					_mm256_store_ps(&p_tg[i + 16], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 16]), reg_0, _CMP_GT_OS)), _mm256_load_ps(&p_rg[i + 16]), _mm256_load_ps(&p_tg[i + 16])));
-					_mm256_store_ps(&p_tg[i + 24], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 24]), reg_0, _CMP_GT_OS)), _mm256_load_ps(&p_rg[i + 24]), _mm256_load_ps(&p_tg[i + 24])));
+					_mm256_storeu_ps(&p_tg[i], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i]), reg_0, _CMP_GT_OS)), _mm256_loadu_ps(&p_rg[i]), _mm256_loadu_ps(&p_tg[i])));
+					_mm256_storeu_ps(&p_tg[i + 8], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 8]), reg_0, _CMP_GT_OS)), _mm256_loadu_ps(&p_rg[i + 8]), _mm256_loadu_ps(&p_tg[i + 8])));
+					_mm256_storeu_ps(&p_tg[i + 16], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 16]), reg_0, _CMP_GT_OS)), _mm256_loadu_ps(&p_rg[i + 16]), _mm256_loadu_ps(&p_tg[i + 16])));
+					_mm256_storeu_ps(&p_tg[i + 24], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 24]), reg_0, _CMP_GT_OS)), _mm256_loadu_ps(&p_rg[i + 24]), _mm256_loadu_ps(&p_tg[i + 24])));
 				}
 
 				for (; i + 8 <= n; i += 8)
 				{
-					_mm256_store_ps(&p_tg[i], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_load_ps(&p_tv[i]), reg_0, _CMP_GT_OS)), _mm256_load_ps(&p_rg[i]), _mm256_load_ps(&p_tg[i])));
+					_mm256_storeu_ps(&p_tg[i], _mm256_fmadd_ps(_mm256_blendv_ps(reg_tau, reg_1, _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i]), reg_0, _CMP_GT_OS)), _mm256_loadu_ps(&p_rg[i]), _mm256_loadu_ps(&p_tg[i])));
 				}
 
 				for (; i < n; ++i)
@@ -142,7 +142,7 @@ std::shared_ptr<Tensor> Tensor::sigmoid(const std::shared_ptr<Tensor>& t)
 	MathUtils::vector_sigmoid(t->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -172,7 +172,7 @@ std::shared_ptr<Tensor> Tensor::tanh(const std::shared_ptr<Tensor>& t)
 	MathUtils::vector_tanh(t->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -221,15 +221,15 @@ std::shared_ptr<Tensor> Tensor::softmax(const std::shared_ptr<Tensor>& t)
 		size_t i = 0;
 		for (; i + 32 <= classes; i += 32)
 		{
-			const __m256 exp0 = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&p_t[i]), reg_max));
-			const __m256 exp1 = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&p_t[i + 8]), reg_max));
-			const __m256 exp2 = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&p_t[i + 16]), reg_max));
-			const __m256 exp3 = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&p_t[i + 24]), reg_max));
+			const __m256 exp0 = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&p_t[i]), reg_max));
+			const __m256 exp1 = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&p_t[i + 8]), reg_max));
+			const __m256 exp2 = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&p_t[i + 16]), reg_max));
+			const __m256 exp3 = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&p_t[i + 24]), reg_max));
 
-			_mm256_store_ps(&p_r[i], exp0);
-			_mm256_store_ps(&p_r[i + 8], exp1);
-			_mm256_store_ps(&p_r[i + 16], exp2);
-			_mm256_store_ps(&p_r[i + 24], exp3);
+			_mm256_storeu_ps(&p_r[i], exp0);
+			_mm256_storeu_ps(&p_r[i + 8], exp1);
+			_mm256_storeu_ps(&p_r[i + 16], exp2);
+			_mm256_storeu_ps(&p_r[i + 24], exp3);
 
 			acc0 = _mm256_add_ps(acc0, exp0);
 			acc1 = _mm256_add_ps(acc1, exp1);
@@ -243,8 +243,8 @@ std::shared_ptr<Tensor> Tensor::softmax(const std::shared_ptr<Tensor>& t)
 
 		for (; i + 8 <= classes; i += 8)
 		{
-			const __m256 exp = _mm256_exp_ps(_mm256_sub_ps(_mm256_load_ps(&p_t[i]), reg_max));
-			_mm256_store_ps(&p_r[i], exp);
+			const __m256 exp = _mm256_exp_ps(_mm256_sub_ps(_mm256_loadu_ps(&p_t[i]), reg_max));
+			_mm256_storeu_ps(&p_r[i], exp);
 			acc0 = _mm256_add_ps(acc0, exp);
 		}
 
@@ -262,7 +262,7 @@ std::shared_ptr<Tensor> Tensor::softmax(const std::shared_ptr<Tensor>& t)
 	}
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -302,7 +302,7 @@ std::shared_ptr<Tensor> Tensor::linear(const std::shared_ptr<Tensor>& t)
 	std::copy(t->_data.begin(), t->_data.end(), result->_data.begin());
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 

@@ -23,6 +23,7 @@ public class NNNTrainer
     public static void Main(string[] args)
     {
         NNNLog.Output = Console.Write;
+        Saver.DirectoryPath = "../../../../../Models";
         if (GetIntegerInRange("Select training mode:\n1 - Standard\n2 - DQN", 1, 2) == 1)
         {
             StandardTraining();
@@ -49,7 +50,7 @@ public class NNNTrainer
         float minExploration = 0.1f;
         int trainEvery = 1;
         float discount = 0.99f;
-        Optimizer optimizer = new Adam(0.001f);
+        Optimizer optimizer = new Adam(0.003f);
         Cost cost = new Huber();
         int replayBufferSize = 20000;
         int batchSize = 128;

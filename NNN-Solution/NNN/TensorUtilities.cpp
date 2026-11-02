@@ -73,7 +73,7 @@ std::shared_ptr<Tensor> Tensor::mask_actions(const std::shared_ptr<Tensor>& q_va
 	}
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(q_values);
 
@@ -118,7 +118,7 @@ std::shared_ptr<Tensor> Tensor::sum(const std::shared_ptr<Tensor>& t)
 	result->_data[0] = MathUtils::vector_sum(t->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -142,7 +142,7 @@ std::shared_ptr<Tensor> Tensor::mean(const std::shared_ptr<Tensor>& t)
 	result->_data[0] = MathUtils::vector_sum(t->_data) / (float)t->element_count();
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -192,7 +192,7 @@ std::shared_ptr<Tensor> Tensor::transpose(const std::shared_ptr<Tensor>& t, cons
 	}
 
 	// Connect result to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -258,7 +258,7 @@ std::shared_ptr<Tensor> Tensor::broadcast(const std::shared_ptr<Tensor>& t, cons
 	}
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -285,7 +285,7 @@ std::shared_ptr<Tensor> Tensor::reshape(const std::shared_ptr<Tensor>& t, const 
 	std::copy(t->_data.begin(), t->_data.end(), result->_data.begin());
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -387,7 +387,7 @@ std::shared_ptr<Tensor> Tensor::pad(const std::shared_ptr<Tensor>& t, const std:
 	}
 	
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -434,7 +434,7 @@ std::shared_ptr<Tensor> Tensor::clip(const std::shared_ptr<Tensor>& t, float min
 	MathUtils::vector_clamp(t->_data, min, max, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -456,15 +456,15 @@ std::shared_ptr<Tensor> Tensor::clip(const std::shared_ptr<Tensor>& t, float min
 				size_t i = 0;
 				for (; i + 32 <= n; i += 32)
 				{
-					_mm256_storeu_ps(&p_tg[i], _mm256_add_ps(_mm256_load_ps(&p_tg[i]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i]), _mm256_and_ps(_mm256_cmp_ps(_mm256_load_ps(&p_tv[i]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i]), reg_min, _CMP_GE_OS)))));
-					_mm256_storeu_ps(&p_tg[i + 8], _mm256_add_ps(_mm256_load_ps(&p_tg[i + 8]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i + 8]), _mm256_and_ps(_mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 8]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 8]), reg_min, _CMP_GE_OS)))));
-					_mm256_storeu_ps(&p_tg[i + 16], _mm256_add_ps(_mm256_load_ps(&p_tg[i + 16]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i + 16]), _mm256_and_ps(_mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 16]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 16]), reg_min, _CMP_GE_OS)))));
-					_mm256_storeu_ps(&p_tg[i + 24], _mm256_add_ps(_mm256_load_ps(&p_tg[i + 24]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i + 24]), _mm256_and_ps(_mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 24]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i + 24]), reg_min, _CMP_GE_OS)))));
+					_mm256_storeu_ps(&p_tg[i], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i]), _mm256_and_ps(_mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i]), reg_min, _CMP_GE_OS)))));
+					_mm256_storeu_ps(&p_tg[i + 8], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i + 8]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i + 8]), _mm256_and_ps(_mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 8]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 8]), reg_min, _CMP_GE_OS)))));
+					_mm256_storeu_ps(&p_tg[i + 16], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i + 16]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i + 16]), _mm256_and_ps(_mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 16]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 16]), reg_min, _CMP_GE_OS)))));
+					_mm256_storeu_ps(&p_tg[i + 24], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i + 24]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i + 24]), _mm256_and_ps(_mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 24]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i + 24]), reg_min, _CMP_GE_OS)))));
 				}
 
 				for (; i + 8 <= n; i += 8)
 				{
-					_mm256_storeu_ps(&p_tg[i], _mm256_add_ps(_mm256_load_ps(&p_tg[i]), _mm256_blendv_ps(reg_0, _mm256_load_ps(&p_rg[i]), _mm256_and_ps(_mm256_cmp_ps(_mm256_load_ps(&p_tv[i]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_load_ps(&p_tv[i]), reg_min, _CMP_GE_OS)))));
+					_mm256_storeu_ps(&p_tg[i], _mm256_add_ps(_mm256_loadu_ps(&p_tg[i]), _mm256_blendv_ps(reg_0, _mm256_loadu_ps(&p_rg[i]), _mm256_and_ps(_mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i]), reg_max, _CMP_LE_OS), _mm256_cmp_ps(_mm256_loadu_ps(&p_tv[i]), reg_min, _CMP_GE_OS)))));
 				}
 
 				for (; i < n; ++i)

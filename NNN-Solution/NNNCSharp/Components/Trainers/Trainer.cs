@@ -150,8 +150,8 @@ namespace NNNCSharp.Components.Trainers
                     foreach (var param in Model.Parameters)
                     {
                         Optimizer.Step(param, optimizerStep);
-                        optimizerStep++;
                     }
+                    optimizerStep++;
                 }
 
                 var elapsed = epochTimer.Elapsed;

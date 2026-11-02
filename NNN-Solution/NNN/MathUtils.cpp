@@ -47,15 +47,15 @@ void MathUtils::vector_add(const float* const __restrict a, const float* const _
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_add_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_add_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_add_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_add_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_add_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_add_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_add_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_add_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_add_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_add_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -69,15 +69,15 @@ void MathUtils::vector_add(float* const __restrict a, const float* const __restr
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_add_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_add_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_add_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_add_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_add_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_add_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_add_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_add_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_add_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&a[i], _mm256_add_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -93,15 +93,15 @@ void MathUtils::vector_add(const float* const __restrict a, float b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_add_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&c[i + 8], _mm256_add_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&c[i + 16], _mm256_add_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&c[i + 24], _mm256_add_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_add_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i + 8], _mm256_add_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&c[i + 16], _mm256_add_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&c[i + 24], _mm256_add_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_add_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_add_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -115,17 +115,17 @@ void MathUtils::vector_add(float* const __restrict a, float b, size_t n)
 	const __m256 reg_b = _mm256_set1_ps(b);
 
 	size_t i = 0;
-	for (; i + 32 <= n; i += 8)
+	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_add_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&a[i + 8], _mm256_add_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&a[i + 16], _mm256_add_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&a[i + 24], _mm256_add_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_add_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i + 8], _mm256_add_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&a[i + 16], _mm256_add_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&a[i + 24], _mm256_add_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_add_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_add_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -142,15 +142,15 @@ void MathUtils::vector_sub(const float* const __restrict a, const float* const _
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_sub_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_sub_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_sub_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_sub_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_sub_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_sub_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_sub_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -164,15 +164,15 @@ void MathUtils::vector_sub(float* const __restrict a, const float* const __restr
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_sub_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_sub_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_sub_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_sub_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_sub_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 	
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_sub_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&a[i], _mm256_sub_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -188,15 +188,15 @@ void MathUtils::vector_sub(const float* const __restrict a, float b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_sub_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&c[i + 8], _mm256_sub_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&c[i + 16], _mm256_sub_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&c[i + 24], _mm256_sub_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_sub_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i + 8], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&c[i + 16], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&c[i + 24], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_sub_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_sub_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -212,15 +212,15 @@ void MathUtils::vector_sub(float* const __restrict a, float b, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_sub_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&a[i + 8], _mm256_sub_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&a[i + 16], _mm256_sub_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&a[i + 24], _mm256_sub_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_sub_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i + 8], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&a[i + 16], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&a[i + 24], _mm256_sub_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_sub_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_sub_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -236,15 +236,15 @@ void MathUtils::vector_sub(float a, const float* const __restrict b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -260,15 +260,15 @@ void MathUtils::vector_sub(float a, float* const __restrict b, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&b[i], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&b[i + 8], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&b[i + 16], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&b[i + 24], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&b[i], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&b[i + 8], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&b[i + 16], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&b[i + 24], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&b[i], _mm256_sub_ps(reg_a, _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&b[i], _mm256_sub_ps(reg_a, _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -285,15 +285,15 @@ void MathUtils::vector_mul(const float* const __restrict a, const float* const _
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -307,15 +307,15 @@ void MathUtils::vector_mul(float* const __restrict a, const float* const __restr
 	size_t i = 0;
 	for (; i + 23 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&a[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -331,15 +331,15 @@ void MathUtils::vector_mul(const float* const __restrict a, float b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&c[i + 8], _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&c[i + 16], _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&c[i + 24], _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i + 8], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&c[i + 16], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&c[i + 24], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -355,15 +355,15 @@ void MathUtils::vector_mul(float* const __restrict a, float b, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&a[i + 8], _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&a[i + 16], _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&a[i + 24], _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i + 8], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&a[i + 16], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&a[i + 24], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -380,15 +380,15 @@ void MathUtils::vector_div(const float* const __restrict a, const float* const _
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_div_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_div_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_div_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_div_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_div_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_div_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_div_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_div_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_div_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_div_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -402,15 +402,15 @@ void MathUtils::vector_div(float* const __restrict a, const float* const __restr
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_div_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_div_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_div_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_div_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_div_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_div_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_div_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_div_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_div_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&a[i], _mm256_div_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -427,15 +427,15 @@ void MathUtils::vector_div(const float* const __restrict a, float b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), reg_recip_b));
-		_mm256_store_ps(&c[i + 8], _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), reg_recip_b));
-		_mm256_store_ps(&c[i + 16], _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), reg_recip_b));
-		_mm256_store_ps(&c[i + 24], _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), reg_recip_b));
+		_mm256_storeu_ps(&c[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), reg_recip_b));
+		_mm256_storeu_ps(&c[i + 8], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), reg_recip_b));
+		_mm256_storeu_ps(&c[i + 16], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), reg_recip_b));
+		_mm256_storeu_ps(&c[i + 24], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), reg_recip_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), reg_recip_b));
+		_mm256_storeu_ps(&c[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), reg_recip_b));
 	}
 
 	for (; i < n; ++i)
@@ -452,15 +452,15 @@ void MathUtils::vector_div(float* const __restrict a, float b, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), reg_recip_b));
-		_mm256_store_ps(&a[i + 8], _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), reg_recip_b));
-		_mm256_store_ps(&a[i + 16], _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), reg_recip_b));
-		_mm256_store_ps(&a[i + 24], _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), reg_recip_b));
+		_mm256_storeu_ps(&a[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), reg_recip_b));
+		_mm256_storeu_ps(&a[i + 8], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), reg_recip_b));
+		_mm256_storeu_ps(&a[i + 16], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), reg_recip_b));
+		_mm256_storeu_ps(&a[i + 24], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), reg_recip_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), reg_recip_b));
+		_mm256_storeu_ps(&a[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), reg_recip_b));
 	}
 
 	for (; i < n; ++i)
@@ -476,15 +476,15 @@ void MathUtils::vector_div(float a, const float* const __restrict b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -500,15 +500,15 @@ void MathUtils::vector_div(float a, float* const __restrict b, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&b[i], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&b[i + 8], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&b[i + 16], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&b[i + 24], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&b[i], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&b[i + 8], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&b[i + 16], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&b[i + 24], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&b[i], _mm256_div_ps(reg_a, _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&b[i], _mm256_div_ps(reg_a, _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -525,15 +525,15 @@ void MathUtils::vector_pow(const float* const __restrict a, const float* const _
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_pow_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_pow_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_pow_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_pow_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_pow_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_pow_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_pow_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -547,15 +547,15 @@ void MathUtils::vector_pow(float* const __restrict a, const float* const __restr
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_pow_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_pow_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_pow_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_pow_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_pow_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_pow_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&a[i], _mm256_pow_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -571,15 +571,15 @@ void MathUtils::vector_pow(const float* const __restrict a, float b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_pow_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&c[i + 8], _mm256_pow_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&c[i + 16], _mm256_pow_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&c[i + 24], _mm256_pow_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_pow_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i + 8], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&c[i + 16], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&c[i + 24], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_pow_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_pow_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -595,15 +595,15 @@ void MathUtils::vector_pow(float* const __restrict a, float b, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_pow_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&a[i + 8], _mm256_pow_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&a[i + 16], _mm256_pow_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&a[i + 24], _mm256_pow_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_pow_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i + 8], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&a[i + 16], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&a[i + 24], _mm256_pow_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_pow_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_pow_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -619,15 +619,15 @@ void MathUtils::vector_pow(float a, const float* const __restrict b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_pow_ps(reg_a, _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_pow_ps(reg_a, _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_pow_ps(reg_a, _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_pow_ps(reg_a, _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_pow_ps(reg_a, _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_pow_ps(reg_a, _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_pow_ps(reg_a, _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_pow_ps(reg_a, _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_pow_ps(reg_a, _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_pow_ps(reg_a, _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -644,15 +644,15 @@ void MathUtils::vector_log(const float* const __restrict arg, const float* const
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i])), _mm256_log_ps(_mm256_load_ps(&log_base[i]))));
-		_mm256_store_ps(&r[i + 8], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 8])), _mm256_log_ps(_mm256_load_ps(&log_base[i + 8]))));
-		_mm256_store_ps(&r[i + 16], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 16])), _mm256_log_ps(_mm256_load_ps(&log_base[i + 16]))));
-		_mm256_store_ps(&r[i + 24], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 24])), _mm256_log_ps(_mm256_load_ps(&log_base[i + 24]))));
+		_mm256_storeu_ps(&r[i], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i]))));
+		_mm256_storeu_ps(&r[i + 8], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 8])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 8]))));
+		_mm256_storeu_ps(&r[i + 16], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 16])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 16]))));
+		_mm256_storeu_ps(&r[i + 24], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 24])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 24]))));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i])), _mm256_log_ps(_mm256_load_ps(&log_base[i]))));
+		_mm256_storeu_ps(&r[i], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i]))));
 	}
 
 	for (; i < n; ++i)
@@ -666,15 +666,15 @@ void MathUtils::vector_log(float* const __restrict arg, const float* const __res
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&arg[i], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i])), _mm256_log_ps(_mm256_load_ps(&log_base[i]))));
-		_mm256_store_ps(&arg[i + 8], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 8])), _mm256_log_ps(_mm256_load_ps(&log_base[i + 8]))));
-		_mm256_store_ps(&arg[i + 16], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 16])), _mm256_log_ps(_mm256_load_ps(&log_base[i + 16]))));
-		_mm256_store_ps(&arg[i + 24], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 24])), _mm256_log_ps(_mm256_load_ps(&log_base[i + 24]))));
+		_mm256_storeu_ps(&arg[i], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i]))));
+		_mm256_storeu_ps(&arg[i + 8], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 8])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 8]))));
+		_mm256_storeu_ps(&arg[i + 16], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 16])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 16]))));
+		_mm256_storeu_ps(&arg[i + 24], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 24])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 24]))));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&arg[i], _mm256_div_ps(_mm256_log_ps(_mm256_load_ps(&arg[i])), _mm256_log_ps(_mm256_load_ps(&log_base[i]))));
+		_mm256_storeu_ps(&arg[i], _mm256_div_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i])), _mm256_log_ps(_mm256_loadu_ps(&log_base[i]))));
 	}
 
 	for (; i < n; ++i)
@@ -691,15 +691,15 @@ void MathUtils::vector_log(const float* const __restrict arg, float log_base, fl
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i])), reg_ln_base));
-		_mm256_store_ps(&r[i + 8], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 8])), reg_ln_base));
-		_mm256_store_ps(&r[i + 16], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 16])), reg_ln_base));
-		_mm256_store_ps(&r[i + 24], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 24])), reg_ln_base));
+		_mm256_storeu_ps(&r[i], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i])), reg_ln_base));
+		_mm256_storeu_ps(&r[i + 8], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 8])), reg_ln_base));
+		_mm256_storeu_ps(&r[i + 16], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 16])), reg_ln_base));
+		_mm256_storeu_ps(&r[i + 24], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 24])), reg_ln_base));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i])), reg_ln_base));
+		_mm256_storeu_ps(&r[i], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i])), reg_ln_base));
 	}
 
 	for (; i < n; ++i)
@@ -716,15 +716,15 @@ void MathUtils::vector_log(float* const __restrict arg, float log_base, size_t n
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&arg[i], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i])), reg_ln_base));
-		_mm256_store_ps(&arg[i + 8], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 8])), reg_ln_base));
-		_mm256_store_ps(&arg[i + 16], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 16])), reg_ln_base));
-		_mm256_store_ps(&arg[i + 24], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i + 24])), reg_ln_base));
+		_mm256_storeu_ps(&arg[i], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i])), reg_ln_base));
+		_mm256_storeu_ps(&arg[i + 8], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 8])), reg_ln_base));
+		_mm256_storeu_ps(&arg[i + 16], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 16])), reg_ln_base));
+		_mm256_storeu_ps(&arg[i + 24], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i + 24])), reg_ln_base));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&arg[i], _mm256_mul_ps(_mm256_log_ps(_mm256_load_ps(&arg[i])), reg_ln_base));
+		_mm256_storeu_ps(&arg[i], _mm256_mul_ps(_mm256_log_ps(_mm256_loadu_ps(&arg[i])), reg_ln_base));
 	}
 
 	for (; i < n; ++i)
@@ -741,15 +741,15 @@ void MathUtils::vector_log(float arg, const float* const __restrict log_base, fl
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_load_ps(&log_base[i]))));
-		_mm256_store_ps(&r[i + 8], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_load_ps(&log_base[i + 8]))));
-		_mm256_store_ps(&r[i + 16], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_load_ps(&log_base[i + 16]))));
-		_mm256_store_ps(&r[i + 24], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_load_ps(&log_base[i + 24]))));
+		_mm256_storeu_ps(&r[i], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_loadu_ps(&log_base[i]))));
+		_mm256_storeu_ps(&r[i + 8], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 8]))));
+		_mm256_storeu_ps(&r[i + 16], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 16]))));
+		_mm256_storeu_ps(&r[i + 24], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_loadu_ps(&log_base[i + 24]))));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_load_ps(&log_base[i]))));
+		_mm256_storeu_ps(&r[i], _mm256_div_ps(reg_ln_arg, _mm256_log_ps(_mm256_loadu_ps(&log_base[i]))));
 	}
 
 	for (; i < n; ++i)
@@ -767,15 +767,15 @@ void MathUtils::vector_fmadd(const float* const __restrict a, const float* const
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_fmadd_ps(_mm256_load_ps(&b[i]), _mm256_load_ps(&c[i]), _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 8]), _mm256_load_ps(&c[i + 8]), _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 16]), _mm256_load_ps(&c[i + 16]), _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 24]), _mm256_load_ps(&c[i + 24]), _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i]), _mm256_loadu_ps(&c[i]), _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 8]), _mm256_loadu_ps(&c[i + 8]), _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 16]), _mm256_loadu_ps(&c[i + 16]), _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 24]), _mm256_loadu_ps(&c[i + 24]), _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_fmadd_ps(_mm256_load_ps(&b[i]), _mm256_load_ps(&c[i]), _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i]), _mm256_loadu_ps(&c[i]), _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -789,15 +789,15 @@ void MathUtils::vector_fmadd(float* const __restrict a, const float* const __res
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_fmadd_ps(_mm256_load_ps(&b[i]), _mm256_load_ps(&c[i]), _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 8]), _mm256_load_ps(&c[i + 8]), _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 16]), _mm256_load_ps(&c[i + 16]), _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 24]), _mm256_load_ps(&c[i + 24]), _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i]), _mm256_loadu_ps(&c[i]), _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 8]), _mm256_loadu_ps(&c[i + 8]), _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 16]), _mm256_loadu_ps(&c[i + 16]), _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 24]), _mm256_loadu_ps(&c[i + 24]), _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_fmadd_ps(_mm256_load_ps(&b[i]), _mm256_load_ps(&c[i]), _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i]), _mm256_loadu_ps(&c[i]), _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -814,15 +814,15 @@ void MathUtils::vector_fmadd(const float* const __restrict a, const float* const
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_fmadd_ps(_mm256_load_ps(&b[i]), reg_c, _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 8]), reg_c, _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 16]), reg_c, _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 24]), reg_c, _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i]), reg_c, _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 8]), reg_c, _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 16]), reg_c, _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 24]), reg_c, _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_fmadd_ps(_mm256_load_ps(&b[i]), reg_c, _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i]), reg_c, _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -836,17 +836,17 @@ void MathUtils::vector_fmadd(float* const __restrict a, const float* const __res
 	const __m256 reg_c = _mm256_set1_ps(c);
 
 	size_t i = 0;
-	for (; i + 32 <= n; i += 8)
+	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_fmadd_ps(_mm256_load_ps(&b[i]), reg_c, _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 8]), reg_c, _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 16]), reg_c, _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_fmadd_ps(_mm256_load_ps(&b[i + 24]), reg_c, _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i]), reg_c, _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 8]), reg_c, _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 16]), reg_c, _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i + 24]), reg_c, _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_fmadd_ps(_mm256_load_ps(&b[i]), reg_c, _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_fmadd_ps(_mm256_loadu_ps(&b[i]), reg_c, _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -864,15 +864,15 @@ void MathUtils::vector_fnmadd(const float* const __restrict a, const float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_fnmadd_ps(_mm256_load_ps(&b[i]), _mm256_load_ps(&c[i]), _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 8]), _mm256_load_ps(&c[i + 8]), _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 16]), _mm256_load_ps(&c[i + 16]), _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 24]), _mm256_load_ps(&c[i + 24]), _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i]), _mm256_loadu_ps(&c[i]), _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 8]), _mm256_loadu_ps(&c[i + 8]), _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 16]), _mm256_loadu_ps(&c[i + 16]), _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 24]), _mm256_loadu_ps(&c[i + 24]), _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_fnmadd_ps(_mm256_load_ps(&b[i]), _mm256_load_ps(&c[i]), _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i]), _mm256_loadu_ps(&c[i]), _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -886,15 +886,15 @@ void MathUtils::vector_fnmadd(float* const __restrict a, const float* const __re
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_fnmadd_ps(_mm256_load_ps(&b[i]), _mm256_load_ps(&c[i]), _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 8]), _mm256_load_ps(&c[i + 8]), _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 16]), _mm256_load_ps(&c[i + 16]), _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 24]), _mm256_load_ps(&c[i + 24]), _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i]), _mm256_loadu_ps(&c[i]), _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 8]), _mm256_loadu_ps(&c[i + 8]), _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 16]), _mm256_loadu_ps(&c[i + 16]), _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 24]), _mm256_loadu_ps(&c[i + 24]), _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_fnmadd_ps(_mm256_load_ps(&b[i]), _mm256_load_ps(&c[i]), _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i]), _mm256_loadu_ps(&c[i]), _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -911,15 +911,15 @@ void MathUtils::vector_fnmadd(const float* const __restrict a, const float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_fnmadd_ps(_mm256_load_ps(&b[i]), reg_c, _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 8]), reg_c, _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 16]), reg_c, _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 24]), reg_c, _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i]), reg_c, _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 8]), reg_c, _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 16]), reg_c, _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 24]), reg_c, _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_fnmadd_ps(_mm256_load_ps(&b[i]), reg_c, _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i]), reg_c, _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -935,15 +935,15 @@ void MathUtils::vector_fnmadd(float* const __restrict a, const float* const __re
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_fnmadd_ps(_mm256_load_ps(&b[i]), reg_c, _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 8]), reg_c, _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 16]), reg_c, _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_fnmadd_ps(_mm256_load_ps(&b[i + 24]), reg_c, _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i]), reg_c, _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 8]), reg_c, _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 16]), reg_c, _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i + 24]), reg_c, _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_fnmadd_ps(_mm256_load_ps(&b[i]), reg_c, _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_fnmadd_ps(_mm256_loadu_ps(&b[i]), reg_c, _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -960,15 +960,15 @@ void MathUtils::vector_sq(const float* const __restrict a, float* const __restri
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -982,15 +982,15 @@ void MathUtils::vector_sq(float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1007,15 +1007,15 @@ void MathUtils::vector_sqrt(const float* const __restrict a, float* const __rest
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_sqrt_ps(_mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_sqrt_ps(_mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_sqrt_ps(_mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_sqrt_ps(_mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_sqrt_ps(_mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1029,15 +1029,15 @@ void MathUtils::vector_sqrt(float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_sqrt_ps(_mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_sqrt_ps(_mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_sqrt_ps(_mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_sqrt_ps(_mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_sqrt_ps(_mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_sqrt_ps(_mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1054,15 +1054,15 @@ void MathUtils::vector_exp(const float* const __restrict a, float* const __restr
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_exp_ps(_mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_exp_ps(_mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_exp_ps(_mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_exp_ps(_mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_exp_ps(_mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_exp_ps(_mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_exp_ps(_mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_exp_ps(_mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_exp_ps(_mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_exp_ps(_mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1076,15 +1076,15 @@ void MathUtils::vector_exp(float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_exp_ps(_mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_exp_ps(_mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_exp_ps(_mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_exp_ps(_mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_exp_ps(_mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_exp_ps(_mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_exp_ps(_mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_exp_ps(_mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_exp_ps(_mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_exp_ps(_mm256_loadu_ps(&a[i])));
 	}
 	for (; i < n; ++i)
 	{
@@ -1100,15 +1100,15 @@ void MathUtils::vector_ln(const float* const __restrict a, float* const __restri
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_log_ps(_mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_log_ps(_mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_log_ps(_mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_log_ps(_mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_log_ps(_mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_log_ps(_mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_log_ps(_mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_log_ps(_mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_log_ps(_mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_log_ps(_mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1122,15 +1122,15 @@ void MathUtils::vector_ln(float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_log_ps(_mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_log_ps(_mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_log_ps(_mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_log_ps(_mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_log_ps(_mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_log_ps(_mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_log_ps(_mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_log_ps(_mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_log_ps(_mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_log_ps(_mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1152,10 +1152,10 @@ float MathUtils::vector_sum(const float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		acc0 = _mm256_add_ps(acc0, _mm256_load_ps(&a[i]));
-		acc1 = _mm256_add_ps(acc1, _mm256_load_ps(&a[i + 8]));
-		acc2 = _mm256_add_ps(acc2, _mm256_load_ps(&a[i + 16]));
-		acc3 = _mm256_add_ps(acc3, _mm256_load_ps(&a[i + 24]));
+		acc0 = _mm256_add_ps(acc0, _mm256_loadu_ps(&a[i]));
+		acc1 = _mm256_add_ps(acc1, _mm256_loadu_ps(&a[i + 8]));
+		acc2 = _mm256_add_ps(acc2, _mm256_loadu_ps(&a[i + 16]));
+		acc3 = _mm256_add_ps(acc3, _mm256_loadu_ps(&a[i + 24]));
 	}
 
 	acc0 = _mm256_add_ps(acc0, acc1);
@@ -1164,7 +1164,7 @@ float MathUtils::vector_sum(const float* const __restrict a, size_t n)
 
 	for (; i + 8 <= n; i += 8)
 	{
-		acc0 = _mm256_add_ps(acc0, _mm256_load_ps(&a[i]));
+		acc0 = _mm256_add_ps(acc0, _mm256_loadu_ps(&a[i]));
 	}
 
 	float sum = sum_m256(acc0);
@@ -1187,10 +1187,10 @@ float MathUtils::vector_max(const float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		max0 = _mm256_max_ps(max0, _mm256_load_ps(&a[i]));
-		max1 = _mm256_max_ps(max1, _mm256_load_ps(&a[i + 8]));
-		max2 = _mm256_max_ps(max2, _mm256_load_ps(&a[i + 16]));
-		max3 = _mm256_max_ps(max3, _mm256_load_ps(&a[i + 24]));
+		max0 = _mm256_max_ps(max0, _mm256_loadu_ps(&a[i]));
+		max1 = _mm256_max_ps(max1, _mm256_loadu_ps(&a[i + 8]));
+		max2 = _mm256_max_ps(max2, _mm256_loadu_ps(&a[i + 16]));
+		max3 = _mm256_max_ps(max3, _mm256_loadu_ps(&a[i + 24]));
 	}
 
 	max0 = _mm256_max_ps(max0, max1);
@@ -1199,7 +1199,7 @@ float MathUtils::vector_max(const float* const __restrict a, size_t n)
 
 	for (; i + 8 <= n; i += 8)
 	{
-		max0 = _mm256_max_ps(max0, _mm256_load_ps(&a[i]));
+		max0 = _mm256_max_ps(max0, _mm256_loadu_ps(&a[i]));
 	}
 
 	float max = max_m256(max0);
@@ -1222,10 +1222,10 @@ float MathUtils::vector_min(const float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		min0 = _mm256_min_ps(min0, _mm256_load_ps(&a[i]));
-		min1 = _mm256_min_ps(min1, _mm256_load_ps(&a[i + 8]));
-		min2 = _mm256_min_ps(min2, _mm256_load_ps(&a[i + 16]));
-		min3 = _mm256_min_ps(min3, _mm256_load_ps(&a[i + 24]));
+		min0 = _mm256_min_ps(min0, _mm256_loadu_ps(&a[i]));
+		min1 = _mm256_min_ps(min1, _mm256_loadu_ps(&a[i + 8]));
+		min2 = _mm256_min_ps(min2, _mm256_loadu_ps(&a[i + 16]));
+		min3 = _mm256_min_ps(min3, _mm256_loadu_ps(&a[i + 24]));
 	}
 
 	min0 = _mm256_min_ps(min0, min1);
@@ -1234,7 +1234,7 @@ float MathUtils::vector_min(const float* const __restrict a, size_t n)
 
 	for (; i + 8 <= n; i += 8)
 	{
-		min0 = _mm256_min_ps(min0, _mm256_load_ps(&a[i]));
+		min0 = _mm256_min_ps(min0, _mm256_loadu_ps(&a[i]));
 	}
 
 	float min = min_m256(min0);
@@ -1255,12 +1255,12 @@ float MathUtils::vector_dot(const float* const __restrict a, const float* const 
 	__m256 acc3 = _mm256_setzero_ps();
 
 	size_t i = 0;
-	for (; i + 32 <= n; i += 8)
+	for (; i + 32 <= n; i += 32)
 	{
-		acc0 = _mm256_add_ps(acc0, _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		acc1 = _mm256_add_ps(acc1, _mm256_mul_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		acc2 = _mm256_add_ps(acc2, _mm256_mul_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		acc3 = _mm256_add_ps(acc3, _mm256_mul_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		acc0 = _mm256_add_ps(acc0, _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		acc1 = _mm256_add_ps(acc1, _mm256_mul_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		acc2 = _mm256_add_ps(acc2, _mm256_mul_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		acc3 = _mm256_add_ps(acc3, _mm256_mul_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	acc0 = _mm256_add_ps(acc0, acc1);
@@ -1269,7 +1269,7 @@ float MathUtils::vector_dot(const float* const __restrict a, const float* const 
 
 	for (; i + 8 <= n; i += 8)
 	{
-		acc0 = _mm256_add_ps(acc0, _mm256_mul_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		acc0 = _mm256_add_ps(acc0, _mm256_mul_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	float dot = sum_m256(acc0);
@@ -1295,10 +1295,10 @@ float MathUtils::vector_dot(const float* __restrict a, const float* __restrict b
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		acc0 = _mm256_add_ps(acc0, _mm256_mul_ps(_mm256_load_ps(&p_a[i]), _mm256_load_ps(&p_b[i])));
-		acc1 = _mm256_add_ps(acc1, _mm256_mul_ps(_mm256_load_ps(&p_a[i + 8]), _mm256_load_ps(&p_b[i + 8])));
-		acc2 = _mm256_add_ps(acc2, _mm256_mul_ps(_mm256_load_ps(&p_a[i + 16]), _mm256_load_ps(&p_b[i + 16])));
-		acc3 = _mm256_add_ps(acc3, _mm256_mul_ps(_mm256_load_ps(&p_a[i + 24]), _mm256_load_ps(&p_b[i + 24])));
+		acc0 = _mm256_add_ps(acc0, _mm256_mul_ps(_mm256_loadu_ps(&p_a[i]), _mm256_loadu_ps(&p_b[i])));
+		acc1 = _mm256_add_ps(acc1, _mm256_mul_ps(_mm256_loadu_ps(&p_a[i + 8]), _mm256_loadu_ps(&p_b[i + 8])));
+		acc2 = _mm256_add_ps(acc2, _mm256_mul_ps(_mm256_loadu_ps(&p_a[i + 16]), _mm256_loadu_ps(&p_b[i + 16])));
+		acc3 = _mm256_add_ps(acc3, _mm256_mul_ps(_mm256_loadu_ps(&p_a[i + 24]), _mm256_loadu_ps(&p_b[i + 24])));
 	}
 
 	acc0 = _mm256_add_ps(acc0, acc1);
@@ -1307,7 +1307,7 @@ float MathUtils::vector_dot(const float* __restrict a, const float* __restrict b
 
 	for (; i + 8 <= n; i += 8)
 	{
-		acc0 = _mm256_add_ps(acc0, _mm256_mul_ps(_mm256_load_ps(&p_a[i]), _mm256_load_ps(&p_b[i])));
+		acc0 = _mm256_add_ps(acc0, _mm256_mul_ps(_mm256_loadu_ps(&p_a[i]), _mm256_loadu_ps(&p_b[i])));
 	}
 
 	float dot = sum_m256(acc0);
@@ -1328,15 +1328,15 @@ void MathUtils::vector_max(const float* const __restrict a, const float* const _
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_max_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_max_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_max_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_max_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_max_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_max_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_max_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_max_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_max_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_max_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1350,15 +1350,15 @@ void MathUtils::vector_max(float* const __restrict a, const float* const __restr
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_max_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_max_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_max_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_max_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_max_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_max_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1374,15 +1374,15 @@ void MathUtils::vector_max(const float* const __restrict a, float b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_max_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&c[i + 8], _mm256_max_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&c[i + 16], _mm256_max_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&c[i + 24], _mm256_max_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_max_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i + 8], _mm256_max_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&c[i + 16], _mm256_max_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&c[i + 24], _mm256_max_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_max_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_max_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -1398,15 +1398,15 @@ void MathUtils::vector_max(float* const __restrict a, float b, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&a[i + 8], _mm256_max_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&a[i + 16], _mm256_max_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&a[i + 24], _mm256_max_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i + 8], _mm256_max_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&a[i + 16], _mm256_max_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&a[i + 24], _mm256_max_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -1420,15 +1420,15 @@ void MathUtils::vector_min(const float* const __restrict a, const float* const _
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&c[i + 8], _mm256_min_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&c[i + 16], _mm256_min_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&c[i + 24], _mm256_min_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&c[i], _mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&c[i + 8], _mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&c[i + 16], _mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&c[i + 24], _mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&c[i], _mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1442,15 +1442,15 @@ void MathUtils::vector_min(float* const __restrict a, const float* const __restr
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_min_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&b[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_min_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&b[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_min_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&b[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&b[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&b[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&b[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&b[i])));
+		_mm256_storeu_ps(&a[i], _mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&b[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1466,15 +1466,15 @@ void MathUtils::vector_min(const float* const __restrict a, float b, float* cons
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&c[i], _mm256_min_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&c[i + 8], _mm256_min_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&c[i + 16], _mm256_min_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&c[i + 24], _mm256_min_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i + 8], _mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&c[i + 16], _mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&c[i + 24], _mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&c[i], _mm256_min_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&c[i], _mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -1490,15 +1490,15 @@ void MathUtils::vector_min(float* const __restrict a, float b, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_min_ps(_mm256_load_ps(&a[i]), reg_b));
-		_mm256_store_ps(&a[i + 8], _mm256_min_ps(_mm256_load_ps(&a[i + 8]), reg_b));
-		_mm256_store_ps(&a[i + 16], _mm256_min_ps(_mm256_load_ps(&a[i + 16]), reg_b));
-		_mm256_store_ps(&a[i + 24], _mm256_min_ps(_mm256_load_ps(&a[i + 24]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i + 8], _mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), reg_b));
+		_mm256_storeu_ps(&a[i + 16], _mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), reg_b));
+		_mm256_storeu_ps(&a[i + 24], _mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), reg_b));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_min_ps(_mm256_load_ps(&a[i]), reg_b));
+		_mm256_storeu_ps(&a[i], _mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_b));
 	}
 
 	for (; i < n; ++i)
@@ -1513,15 +1513,15 @@ void MathUtils::vector_clamp(const float* const __restrict a, const float* const
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&max[i])), _mm256_load_ps(&min[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&max[i + 8])), _mm256_load_ps(&min[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&max[i + 16])), _mm256_load_ps(&min[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&max[i + 24])), _mm256_load_ps(&min[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&max[i])), _mm256_loadu_ps(&min[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&max[i + 8])), _mm256_loadu_ps(&min[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&max[i + 16])), _mm256_loadu_ps(&min[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&max[i + 24])), _mm256_loadu_ps(&min[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&max[i])), _mm256_load_ps(&min[i])));
+		_mm256_storeu_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&max[i])), _mm256_loadu_ps(&min[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1535,15 +1535,15 @@ void MathUtils::vector_clamp(float* const __restrict a, const float* const __res
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&max[i])), _mm256_load_ps(&min[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&max[i + 8])), _mm256_load_ps(&min[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&max[i + 16])), _mm256_load_ps(&min[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&max[i + 24])), _mm256_load_ps(&min[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&max[i])), _mm256_loadu_ps(&min[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&max[i + 8])), _mm256_loadu_ps(&min[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&max[i + 16])), _mm256_loadu_ps(&min[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&max[i + 24])), _mm256_loadu_ps(&min[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&max[i])), _mm256_load_ps(&min[i])));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&max[i])), _mm256_loadu_ps(&min[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1560,15 +1560,15 @@ void MathUtils::vector_clamp(const float* const __restrict a, float min, const f
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&max[i])), reg_min));
-		_mm256_store_ps(&r[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&max[i + 8])), reg_min));
-		_mm256_store_ps(&r[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&max[i + 16])), reg_min));
-		_mm256_store_ps(&r[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&max[i + 24])), reg_min));
+		_mm256_storeu_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&max[i])), reg_min));
+		_mm256_storeu_ps(&r[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&max[i + 8])), reg_min));
+		_mm256_storeu_ps(&r[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&max[i + 16])), reg_min));
+		_mm256_storeu_ps(&r[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&max[i + 24])), reg_min));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&max[i])), reg_min));
+		_mm256_storeu_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&max[i])), reg_min));
 	}
 
 	for (; i < n; ++i)
@@ -1584,15 +1584,15 @@ void MathUtils::vector_clamp(float* const __restrict a, float min, const float* 
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&max[i])), reg_min));
-		_mm256_store_ps(&a[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 8]), _mm256_load_ps(&max[i + 8])), reg_min));
-		_mm256_store_ps(&a[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 16]), _mm256_load_ps(&max[i + 16])), reg_min));
-		_mm256_store_ps(&a[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 24]), _mm256_load_ps(&max[i + 24])), reg_min));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&max[i])), reg_min));
+		_mm256_storeu_ps(&a[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), _mm256_loadu_ps(&max[i + 8])), reg_min));
+		_mm256_storeu_ps(&a[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), _mm256_loadu_ps(&max[i + 16])), reg_min));
+		_mm256_storeu_ps(&a[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), _mm256_loadu_ps(&max[i + 24])), reg_min));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), _mm256_load_ps(&max[i])), reg_min));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), _mm256_loadu_ps(&max[i])), reg_min));
 	}
 
 	for (; i < n; ++i)
@@ -1609,15 +1609,15 @@ void MathUtils::vector_clamp(const float* const __restrict a, const float* const
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), reg_max), _mm256_load_ps(&min[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 8]), reg_max), _mm256_load_ps(&min[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 16]), reg_max), _mm256_load_ps(&min[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 24]), reg_max), _mm256_load_ps(&min[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_max), _mm256_loadu_ps(&min[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), reg_max), _mm256_loadu_ps(&min[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), reg_max), _mm256_loadu_ps(&min[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), reg_max), _mm256_loadu_ps(&min[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), reg_max), _mm256_load_ps(&min[i])));
+		_mm256_storeu_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_max), _mm256_loadu_ps(&min[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1633,15 +1633,15 @@ void MathUtils::vector_clamp(float* const __restrict a, const float* const __res
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), reg_max), _mm256_load_ps(&min[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 8]), reg_max), _mm256_load_ps(&min[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 16]), reg_max), _mm256_load_ps(&min[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 24]), reg_max), _mm256_load_ps(&min[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_max), _mm256_loadu_ps(&min[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), reg_max), _mm256_loadu_ps(&min[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), reg_max), _mm256_loadu_ps(&min[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), reg_max), _mm256_loadu_ps(&min[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), reg_max), _mm256_load_ps(&min[i])));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_max), _mm256_loadu_ps(&min[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1658,15 +1658,15 @@ void MathUtils::vector_clamp(const float* const __restrict a, float min, float m
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), reg_max), reg_min));
-		_mm256_store_ps(&r[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 8]), reg_max), reg_min));
-		_mm256_store_ps(&r[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 16]), reg_max), reg_min));
-		_mm256_store_ps(&r[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 24]), reg_max), reg_min));
+		_mm256_storeu_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_max), reg_min));
+		_mm256_storeu_ps(&r[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), reg_max), reg_min));
+		_mm256_storeu_ps(&r[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), reg_max), reg_min));
+		_mm256_storeu_ps(&r[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), reg_max), reg_min));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), reg_max), reg_min));
+		_mm256_storeu_ps(&r[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_max), reg_min));
 	}
 
 	for (; i < n; ++i)
@@ -1683,15 +1683,15 @@ void MathUtils::vector_clamp(float* const __restrict a, float min, float max, si
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), reg_max), reg_min));
-		_mm256_store_ps(&a[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 8]), reg_max), reg_min));
-		_mm256_store_ps(&a[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 16]), reg_max), reg_min));
-		_mm256_store_ps(&a[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i + 24]), reg_max), reg_min));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_max), reg_min));
+		_mm256_storeu_ps(&a[i + 8], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 8]), reg_max), reg_min));
+		_mm256_storeu_ps(&a[i + 16], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 16]), reg_max), reg_min));
+		_mm256_storeu_ps(&a[i + 24], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i + 24]), reg_max), reg_min));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_load_ps(&a[i]), reg_max), reg_min));
+		_mm256_storeu_ps(&a[i], _mm256_max_ps(_mm256_min_ps(_mm256_loadu_ps(&a[i]), reg_max), reg_min));
 	}
 
 	for (; i < n; ++i)
@@ -1711,15 +1711,15 @@ void MathUtils::vector_sigmoid(const float* const __restrict a, float* const __r
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i]), neg_mask)), reg_one)));
-		_mm256_store_ps(&r[i + 8], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i + 8]), neg_mask)), reg_one)));
-		_mm256_store_ps(&r[i + 16], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i + 16]), neg_mask)), reg_one)));
-		_mm256_store_ps(&r[i + 24], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i + 24]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&r[i], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&r[i + 8], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i + 8]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&r[i + 16], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i + 16]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&r[i + 24], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i + 24]), neg_mask)), reg_one)));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&r[i], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i]), neg_mask)), reg_one)));
 	}
 
 	for (; i < n; ++i)
@@ -1736,15 +1736,15 @@ void MathUtils::vector_sigmoid(float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i]), neg_mask)), reg_one)));
-		_mm256_store_ps(&a[i + 8], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i + 8]), neg_mask)), reg_one)));
-		_mm256_store_ps(&a[i + 16], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i + 16]), neg_mask)), reg_one)));
-		_mm256_store_ps(&a[i + 24], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i + 24]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&a[i], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&a[i + 8], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i + 8]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&a[i + 16], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i + 16]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&a[i + 24], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i + 24]), neg_mask)), reg_one)));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_load_ps(&a[i]), neg_mask)), reg_one)));
+		_mm256_storeu_ps(&a[i], _mm256_div_ps(reg_one, _mm256_add_ps(_mm256_exp_ps(_mm256_xor_ps(_mm256_loadu_ps(&a[i]), neg_mask)), reg_one)));
 	}
 
 	for (; i < n; ++i)
@@ -1758,15 +1758,15 @@ void MathUtils::vector_tanh(const float* const __restrict a, float* const __rest
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&r[i], _mm256_tanh_ps(_mm256_load_ps(&a[i])));
-		_mm256_store_ps(&r[i + 8], _mm256_tanh_ps(_mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&r[i + 16], _mm256_tanh_ps(_mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&r[i + 24], _mm256_tanh_ps(_mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&r[i], _mm256_tanh_ps(_mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&r[i + 8], _mm256_tanh_ps(_mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&r[i + 16], _mm256_tanh_ps(_mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&r[i + 24], _mm256_tanh_ps(_mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&r[i], _mm256_tanh_ps(_mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&r[i], _mm256_tanh_ps(_mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)
@@ -1780,15 +1780,15 @@ void MathUtils::vector_tanh(float* const __restrict a, size_t n)
 	size_t i = 0;
 	for (; i + 32 <= n; i += 32)
 	{
-		_mm256_store_ps(&a[i], _mm256_tanh_ps(_mm256_load_ps(&a[i])));
-		_mm256_store_ps(&a[i + 8], _mm256_tanh_ps(_mm256_load_ps(&a[i + 8])));
-		_mm256_store_ps(&a[i + 16], _mm256_tanh_ps(_mm256_load_ps(&a[i + 16])));
-		_mm256_store_ps(&a[i + 24], _mm256_tanh_ps(_mm256_load_ps(&a[i + 24])));
+		_mm256_storeu_ps(&a[i], _mm256_tanh_ps(_mm256_loadu_ps(&a[i])));
+		_mm256_storeu_ps(&a[i + 8], _mm256_tanh_ps(_mm256_loadu_ps(&a[i + 8])));
+		_mm256_storeu_ps(&a[i + 16], _mm256_tanh_ps(_mm256_loadu_ps(&a[i + 16])));
+		_mm256_storeu_ps(&a[i + 24], _mm256_tanh_ps(_mm256_loadu_ps(&a[i + 24])));
 	}
 
 	for (; i + 8 <= n; i += 8)
 	{
-		_mm256_store_ps(&a[i], _mm256_tanh_ps(_mm256_load_ps(&a[i])));
+		_mm256_storeu_ps(&a[i], _mm256_tanh_ps(_mm256_loadu_ps(&a[i])));
 	}
 
 	for (; i < n; ++i)

@@ -9,7 +9,8 @@ namespace NNNCSharp.Components.Costs
     {
         public override Tensor CalculateCost(Tensor predictions, Tensor target)
         {
-            return Tensor.Mean(CalculatePerSampleCost(predictions, target));
+            using var perSampleCost = CalculatePerSampleCost(predictions, target);
+            return Tensor.Mean(perSampleCost);
         }
 
         public override Tensor CalculatePerSampleCost(Tensor predictions, Tensor target)

@@ -196,6 +196,7 @@ namespace NNNCSharp.Components.Trainers
             _nextBatch?.Dispose();
             _nextState?.Dispose();
             _targetQs?.Dispose();
+            TargetModel.Dispose();
         }
 
         /// <summary>
@@ -241,6 +242,7 @@ namespace NNNCSharp.Components.Trainers
                 return;
             }
 
+            state = Environment.GetNormalizedState();
             for (int e = 0; e < episodes; e++)
             {
                 if (!Training)
@@ -253,7 +255,14 @@ namespace NNNCSharp.Components.Trainers
                 if (SelfPlay && ((e + 1) >= MinRandomOppEpisodes) && ((e + 1) % OpponentCopyRate == 0)) AgentBuffer.Add(Agent.Copy());
 
                 totalLoss = 0.0f;
+
+                if (episodeBuffer is null)
+                {
+                    foreach (var experience in episodeExperiences) experience.Dispose();
+                }
                 episodeExperiences.Clear();
+
+                state.Dispose();
                 Environment.Reset();
                 state = Environment.GetNormalizedState();
 
@@ -326,8 +335,7 @@ namespace NNNCSharp.Components.Trainers
                         trainSteps++;
                     }
 
-                    state.Dispose(); // release native C++ memory used by previous state allocation
-                    state = nextState;
+                    nextState.Dispose();
                 }
 
                 episodeBuffer?.Add(new(episodeExperiences));
@@ -438,7 +446,7 @@ namespace NNNCSharp.Components.Trainers
                 // Release all native C++ memory used by intermediate tensor instances via 'using'
                 // (intermediate tensor instances are kept alive by native C++ autograd graph until no longer needed)
                 using var wrapped = Tensor.WrapBatch(state);
-                using var predicted = Agent.Forward(wrapped);
+                using var predicted = Agent.Predict(wrapped);
                 return Environment.PickAgentAction(predicted);
             }
         }
@@ -478,12 +486,13 @@ namespace NNNCSharp.Components.Trainers
             }
 
             // Copy current training batch into batch buffers
+            int stateSize = Environment.StateSize;
             int batchOffset;
             for (int b = 0; b < BatchSize; b++)
             {
-                batchOffset = b * Environment.StateSize;
-                batch[b].State.Data[0..Environment.StateSize].CopyTo(_currentBatch.Data.Slice(batchOffset, Environment.StateSize));
-                batch[b].NextState.Data[0..Environment.StateSize].CopyTo(_nextBatch.Data.Slice(batchOffset, Environment.StateSize));
+                batchOffset = b * stateSize;
+                batch[b].State.Data[0..stateSize].CopyTo(_currentBatch.Data.Slice(batchOffset, stateSize));
+                batch[b].NextState.Data[0..stateSize].CopyTo(_nextBatch.Data.Slice(batchOffset, stateSize));
             }
 
             // Predict future values of actions

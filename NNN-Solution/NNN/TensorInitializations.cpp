@@ -21,7 +21,7 @@ std::vector<int> Tensor::compute_strides(const std::vector<int>& dims)
 
 Tensor::Tensor() {}
 
-Tensor::Tensor(const std::vector<int> dims, bool req_grad) : _dimensions(dims), requires_grad(req_grad)
+Tensor::Tensor(const std::vector<int>& dims, bool req_grad) : _dimensions(dims), requires_grad(req_grad)
 {
 	_strides = compute_strides(dims);
 
@@ -41,7 +41,7 @@ Tensor::Tensor(const std::vector<int> dims, bool req_grad) : _dimensions(dims), 
 	}
 }
 
-Tensor::Tensor(float value, const std::vector<int> dims, bool req_grad) : _dimensions(dims), requires_grad(req_grad)
+Tensor::Tensor(float value, const std::vector<int>& dims, bool req_grad) : _dimensions(dims), requires_grad(req_grad)
 {
 	_strides = compute_strides(dims);
 
@@ -54,6 +54,29 @@ Tensor::Tensor(float value, const std::vector<int> dims, bool req_grad) : _dimen
 	}
 
 	_data.assign(size, value);
+
+	if (requires_grad)
+	{
+		_grad.assign(size, 0.0f);
+	}
+}
+
+Tensor::Tensor(const std::vector<float>& data, const std::vector<int>& dims, bool req_grad) : _dimensions(dims), requires_grad(req_grad)
+{
+
+	_strides = compute_strides(dims);
+
+	// Compute linear size and initialize data and gradient vectors
+
+	size_t size = 1;
+	for (int dim : dims)
+	{
+		size *= (size_t)dim;
+	}
+
+	if (data.size() != size) throw std::runtime_error("Provided data vector does not match provided dimensions size");
+
+	_data.assign(data.begin(), data.end());
 
 	if (requires_grad)
 	{

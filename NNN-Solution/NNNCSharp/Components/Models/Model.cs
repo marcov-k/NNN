@@ -98,10 +98,17 @@ namespace NNNCSharp.Components.Models
         /// <returns>Tensor containing the model's predicted outputs.</returns>
         public Tensor Predict(Tensor input)
         {
+            bool prev = Tensor.Inference;
             Tensor.Inference = true;
-            var output = Forward(input);
-            Tensor.Inference = false;
-            return output;
+            try
+            {
+                var output = Forward(input);
+                return output;
+            }
+            finally
+            {
+                Tensor.Inference = prev;
+            }
         }
 
         /// <summary>

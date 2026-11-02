@@ -18,7 +18,8 @@ namespace NNNCSharp.Components.DQNEnvironments
     public class Snake : DQNEnvironment
     {
         // Base Environment API overrides
-        public override Tensor StateFormat => new(new int[] { 1, GridDims.Y, GridDims.X, 8 }); // 20 x 20 grid with one-hot encoding for contents of each cell and the direction each cell's content will move in
+        public override Tensor StateFormat => _stateFormat;
+        readonly Tensor _stateFormat; // 20 x 20 grid with one-hot encoding for contents of each cell and the direction each cell's content will move in
         public override int ActionCount => 3; // agent can move forward, left, or right
         public override string EnvironmentName => "Snake";
 
@@ -141,7 +142,13 @@ namespace NNNCSharp.Components.DQNEnvironments
         public Snake(int width = 20, int height = 20)
         {
             GridDims = new(width, height);
+            _stateFormat = new(new int[] { 1, GridDims.Y, GridDims.X, 8 });
             Reset(); // prepare the first episode
+        }
+
+        ~Snake() // release native C++ memory used by the environment's state
+        {
+            _stateFormat.Dispose();
         }
 
         // Base Environment API overrides
@@ -227,6 +234,7 @@ namespace NNNCSharp.Components.DQNEnvironments
             {
                 reward += AppleReward + LengthRewardMult * SnakeLength;
                 StepsWithoutApple = 0;
+                prevState.Dispose();
                 return (reward, GetNormalizedState(), false);
             }
             else if (Collided()) // add penalty for colliding with the border or snake body and end the episode
@@ -234,6 +242,7 @@ namespace NNNCSharp.Components.DQNEnvironments
                 reward += CollisionPenalty;
                 return (reward, prevState, true);
             }
+            prevState.Dispose();
 
             StepsWithoutApple++;
 

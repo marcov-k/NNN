@@ -69,6 +69,18 @@ namespace NNNCSharp.Components.Autodiff
         }
 
         /// <summary>
+        /// Creates a new tensor instance containing the given values with the given dimensions and requiresGrad flag.
+        /// </summary>
+        /// <param name="data">Values to fill the new tensor with.</param>
+        /// <param name="dims">Dimensions of the new tensor.</param>
+        /// <param name="requiresGrad">requiresGrad flag of the new tensor.</param>
+        public Tensor(float[] data, int[] dims, bool requiresGrad = false)
+        {
+            IntPtr rawHandle = NativeMethods.tensor_create_data(data, data.Length, dims, dims.Length, requiresGrad);
+            _handle = new(rawHandle);
+        }
+
+        /// <summary>
         /// Creates a new tensor instance with the given dimensions and requiresGrad flag and fills it with a single scalar value.
         /// </summary>
         /// <param name="value">Scalar value to fill the new tensor with.</param>

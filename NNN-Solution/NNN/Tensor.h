@@ -88,10 +88,13 @@ public:
 	Tensor();
 
 	// Creates a new tensor instance with the given dimensions and requires_grad flag.
-	Tensor(const std::vector<int> dims, bool req_grad = false);
+	Tensor(const std::vector<int>& dims, bool req_grad = false);
 
 	// Creates a new tensor instance with the given dimensions and requires_grad flag and fills it with the given scalar value.
-	Tensor(float value, const std::vector<int> dims, bool req_grad = false);
+	Tensor(float value, const std::vector<int>& dims, bool req_grad = false);
+
+	// Creates a new tensor instance containing the given values with the given dimensions and requires_grad flag
+	Tensor(const std::vector<float>& data, const std::vector<int>& dims, bool req_grad = false);
 
 	// Initializes a new weights tensor instance for a dense layer.
 	static std::shared_ptr<Tensor> init_weights(int input_count, int neuron_count);

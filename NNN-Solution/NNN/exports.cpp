@@ -44,6 +44,13 @@ extern "C"
 		return wrap_handle(std::make_shared<Tensor>(value, dims_vec, requires_grad));
 	}
 
+	void* tensor_create_data(const float* data, int data_count, const int* dims, int rank, bool requires_grad)
+	{
+		std::vector<float> data_vec(data, data + data_count);
+		std::vector<int> dims_vec(dims, dims + rank);
+		return wrap_handle(std::make_shared<Tensor>(data_vec, dims_vec, requires_grad));
+	}
+
 	void* tensor_init_weights(int input_count, int neuron_count)
 	{
 		return wrap_handle(Tensor::init_weights(input_count, neuron_count));

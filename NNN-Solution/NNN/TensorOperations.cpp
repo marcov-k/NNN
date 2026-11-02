@@ -14,7 +14,7 @@ std::shared_ptr<Tensor> Tensor::add(const std::shared_ptr<Tensor>& a, const std:
 	MathUtils::vector_add(a->_data, b->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.reserve(result->_parents.size() + 2);
 		result->_parents.push_back(a);
@@ -41,7 +41,7 @@ std::shared_ptr<Tensor> Tensor::add(const std::shared_ptr<Tensor>& a, float b)
 	MathUtils::vector_add(a->_data, b, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(a);
 
@@ -66,7 +66,7 @@ std::shared_ptr<Tensor> Tensor::sub(const std::shared_ptr<Tensor>& a, const std:
 	MathUtils::vector_sub(a->_data, b->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.reserve(result->_parents.size() + 2);
 		result->_parents.push_back(a);
@@ -93,7 +93,7 @@ std::shared_ptr<Tensor> Tensor::sub(const std::shared_ptr<Tensor>& a, float b)
 	MathUtils::vector_sub(a->_data, b, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(a);
 
@@ -117,7 +117,7 @@ std::shared_ptr<Tensor> Tensor::sub(float a, const std::shared_ptr<Tensor>& b)
 	MathUtils::vector_sub(a, b->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(b);
 
@@ -142,7 +142,7 @@ std::shared_ptr<Tensor> Tensor::mul(const std::shared_ptr<Tensor>& a, const std:
 	MathUtils::vector_mul(a->_data, b->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.reserve(result->_parents.size() + 2);
 		result->_parents.push_back(a);
@@ -169,7 +169,7 @@ std::shared_ptr<Tensor> Tensor::mul(const std::shared_ptr<Tensor>& a, float b)
 	MathUtils::vector_mul(a->_data, b, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(a);
 
@@ -194,7 +194,7 @@ std::shared_ptr<Tensor> Tensor::div(const std::shared_ptr<Tensor>& a, const std:
 	MathUtils::vector_div(a->_data, b->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.reserve(result->_parents.size() + 2);
 		result->_parents.push_back(a);
@@ -237,7 +237,7 @@ std::shared_ptr<Tensor> Tensor::div(const std::shared_ptr<Tensor>& a, float b)
 	MathUtils::vector_div(a->_data, b, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(a);
 
@@ -262,7 +262,7 @@ std::shared_ptr<Tensor> Tensor::div(float a, const std::shared_ptr<Tensor>& b)
 	MathUtils::vector_div(a, b->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(b);
 
@@ -296,7 +296,7 @@ std::shared_ptr<Tensor> Tensor::pow(const std::shared_ptr<Tensor>& a, const std:
 	MathUtils::vector_pow(a->_data, exp->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.reserve(result->_parents.size() + 2);
 		result->_parents.push_back(a);
@@ -341,7 +341,7 @@ std::shared_ptr<Tensor> Tensor::pow(const std::shared_ptr<Tensor>& a, float exp)
 	MathUtils::vector_pow(a->_data, exp, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(a);
 
@@ -373,7 +373,7 @@ std::shared_ptr<Tensor> Tensor::pow(float a, const std::shared_ptr<Tensor>& exp)
 	MathUtils::vector_pow(a, exp->_data, result->_data);
 
 	// Connect result tensor to autograd graph
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(exp);
 
@@ -404,7 +404,7 @@ std::shared_ptr<Tensor> Tensor::exp(const std::shared_ptr<Tensor>& t)
 	MathUtils::vector_exp(t->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -429,7 +429,7 @@ std::shared_ptr<Tensor> Tensor::log(const std::shared_ptr<Tensor>& arg, const st
 	MathUtils::vector_log(arg->_data, log_base->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.reserve(result->_parents.size() + 2);
 		result->_parents.push_back(arg);
@@ -478,7 +478,7 @@ std::shared_ptr<Tensor> Tensor::log(const std::shared_ptr<Tensor>& arg, float lo
 	MathUtils::vector_log(arg->_data, log_base, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(arg);
 
@@ -512,7 +512,7 @@ std::shared_ptr<Tensor> Tensor::log(float arg, const std::shared_ptr<Tensor>& lo
 	MathUtils::vector_log(arg, log_base->_data, result->_data);
 
 	// Connect result tensor to autograd graph
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(log_base);
 
@@ -548,7 +548,7 @@ std::shared_ptr<Tensor> Tensor::ln(const std::shared_ptr<Tensor>& t)
 	MathUtils::vector_ln(t->_data, result->_data);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.push_back(t);
 
@@ -618,7 +618,7 @@ std::shared_ptr<Tensor> Tensor::matmul(const std::shared_ptr<Tensor>& a, const s
 		b_batch_stride, r_mat_size, 0, 0, 0, use_parallel, false);
 
 	// Connect result to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.reserve(result->_parents.size() + 2);
 		result->_parents.push_back(a);
@@ -750,7 +750,7 @@ std::shared_ptr<Tensor> Tensor::convolve(const std::shared_ptr<Tensor>& input, c
 		g.filter_count, 0, 0, 0, 0, 0, 0, use_parallel, false);
 
 	// Connect result tensor to autograd graph if needed
-	if (!inference)
+	if (!inference && result->requires_grad)
 	{
 		result->_parents.reserve(result->_parents.size() + 2);
 		result->_parents.push_back(input);
