@@ -337,7 +337,8 @@ namespace NNNCSharp.Components.Trainers
                         trainSteps++;
                     }
 
-                    nextState.Dispose();
+                    state.Dispose();
+                    state = nextState;
                 }
 
                 episodeBuffer?.Add(new(episodeExperiences));
